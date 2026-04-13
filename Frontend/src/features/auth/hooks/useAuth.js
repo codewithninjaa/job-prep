@@ -21,7 +21,7 @@ export const useAuth=()=>{
         setLoading(true)
         try{
             const data=await register({username,email,password})
-        setUser(data.user)
+        setUser(data?.user)
         }catch(err){
             console.log(err)
         }finally{
@@ -30,7 +30,7 @@ setLoading(false)
         
     }
 
-    const handleLagout=async ()=>{
+    const handleLogout=async ()=>{
         setLoading(true)
         try{
 const data=await logout()
@@ -41,8 +41,8 @@ console.log(err)
         finally{
             setLoading(false)
         }
-        setLoading(false)
+        
     }
-    return ({user,loading,handleLogin,handleRegister,handleLagout})
+    return ({user,loading,handleLogin,handleRegister,handleLogout})
 }
 
